@@ -23,7 +23,7 @@
 {{- $settings = setValueAtPath "agentPushNotifEnabled" true $settings -}}
 {{- $settings = setValueAtPath "inputNeededNotifEnabled" true $settings -}}
 {{- if eq .machine "mini" -}}
-{{-   $settings = setValueAtPath "permissions.ask" (list "Bash(git commit:*)" "Bash(git push:*)" "Bash(jj git push:*)" "Bash(ssh:*)" "Bash(scp:*)" "Bash(rsync:*)") $settings -}}
+{{-   $settings = setValueAtPath "permissions.ask" (list "Bash(git push:*)" "Bash(git * push*)" "Bash(jj git push:*)" "Bash(jj * git push*)" "Bash(ssh:*)" "Bash(scp:*)" "Bash(rsync:*)") $settings -}}
 {{- end -}}
 {{- if eq (toJson $current) (toJson $settings) -}}
 {{-   .chezmoi.stdin -}}
