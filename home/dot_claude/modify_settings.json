@@ -14,10 +14,14 @@
 {{- range list "claude-code-setup" "code-review" "code-simplifier" "feature-dev" "pr-review-toolkit" "rust-analyzer-lsp" "superpowers" -}}
 {{-   $settings = setValueAtPath (printf "enabledPlugins.%s@claude-plugins-official" .) true $settings -}}
 {{- end -}}
+{{- $settings = setValueAtPath "extraKnownMarketplaces.ponytail.source" (dict "source" "git" "url" "https://github.com/DietrichGebert/ponytail.git") $settings -}}
+{{- $settings = setValueAtPath "enabledPlugins.ponytail@ponytail" true $settings -}}
 {{- $settings = setValueAtPath "tui" "fullscreen" $settings -}}
+{{- $settings = setValueAtPath "theme" "dark" $settings -}}
 {{- $settings = setValueAtPath "preferredNotifChannel" "notifications_disabled" $settings -}}
 {{- $settings = setValueAtPath "remoteControlAtStartup" true $settings -}}
 {{- $settings = setValueAtPath "agentPushNotifEnabled" true $settings -}}
+{{- $settings = setValueAtPath "inputNeededNotifEnabled" true $settings -}}
 {{- if eq .machine "mini" -}}
 {{-   $settings = setValueAtPath "permissions.ask" (list "Bash(git commit:*)" "Bash(git push:*)" "Bash(jj git push:*)" "Bash(ssh:*)" "Bash(scp:*)" "Bash(rsync:*)") $settings -}}
 {{- end -}}
