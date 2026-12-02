@@ -2,6 +2,7 @@
 
 # CLI and dev toolchains
 brew "bash"
+brew "ccache"
 brew "chezmoi"
 brew "clang-format"
 brew "cmake"
