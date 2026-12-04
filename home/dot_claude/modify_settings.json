@@ -7,7 +7,7 @@
 {{-   $current = fromJson .chezmoi.stdin -}}
 {{-   $settings = fromJson .chezmoi.stdin -}}
 {{- end -}}
-{{- $settings = setValueAtPath "model" "opus[1m]" $settings -}}
+{{- $settings = setValueAtPath "model" "opus" $settings -}}
 {{- $settings = setValueAtPath "effortLevel" "xhigh" $settings -}}
 {{- $settings = setValueAtPath "modelSettings.claude-opus-5-5.effortLevel" "xhigh" $settings -}}
 {{- $settings = setValueAtPath "modelSettings.claude-fable-5-1.effortLevel" "high" $settings -}}
@@ -22,9 +22,28 @@
 {{- $settings = setValueAtPath "remoteControlAtStartup" true $settings -}}
 {{- $settings = setValueAtPath "agentPushNotifEnabled" true $settings -}}
 {{- $settings = setValueAtPath "inputNeededNotifEnabled" true $settings -}}
-{{- if eq .machine "mini" -}}
-{{-   $settings = setValueAtPath "permissions.ask" (list "Bash(git push:*)" "Bash(git * push*)" "Bash(jj git push:*)" "Bash(jj * git push*)" "Bash(ssh:*)" "Bash(scp:*)" "Bash(rsync:*)") $settings -}}
+{{- /* Ask before reaching Warwick machines, the mini or the Pi; vast.ai boxes connect without asking.
+       The short aliases only match as a host, so "pip" or "miniconda" on a vast box don't count. */ -}}
+{{- $ask := list -}}
+{{- range $tool := list "ssh" "scp" "rsync" -}}
+{{-   range list "warwick" "dcs" "scrtp" "hpc" "sams-mac-mini" "192.168.8.1" -}}
+{{-     $ask = append $ask (printf "Bash(%s *%s*)" $tool .) -}}
+{{-   end -}}
 {{- end -}}
+{{- range $host := list "mini" "pi" -}}
+{{-   $ask = concat $ask (list (printf "Bash(ssh %s *)" .) (printf "Bash(ssh * %s)" .) (printf "Bash(ssh * %s *)" .) (printf "Bash(ssh *@%s)" .) (printf "Bash(ssh *@%s *)" .)) -}}
+{{- /* Not "host:*": a trailing ":*" means " *" in permission rules */ -}}
+{{-   range $tool := list "scp" "rsync" -}}
+{{-     range list ":/*" ":~*" ":" -}}
+{{-       $ask = append $ask (printf "Bash(%s *%s%s)" $tool $host .) -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
+{{- if eq .machine "mini" -}}
+{{-   $ask = concat (list "Bash(git push:*)" "Bash(git * push*)" "Bash(jj git push:*)" "Bash(jj * git push*)") $ask -}}
+{{- end -}}
+{{- $settings = setValueAtPath "permissions.ask" $ask $settings -}}
+{{- $settings = setValueAtPath "permissions.allow" (list "Bash(ssh *vast.ai*)" "Bash(scp *vast.ai*)" "Bash(rsync *vast.ai*)") $settings -}}
 {{- if eq (toJson $current) (toJson $settings) -}}
 {{-   .chezmoi.stdin -}}
 {{- else -}}
