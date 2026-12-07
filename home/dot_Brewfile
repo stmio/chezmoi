@@ -87,6 +87,7 @@ cask "signal"
 cask "tailscale-app"
 cask "zotero"
 
+uv "google-colab-cli"
 uv "vastai"
 
 # App Store
