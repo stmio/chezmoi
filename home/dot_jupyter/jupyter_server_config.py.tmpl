@@ -1,0 +1,23 @@
+import os
+
+c = get_config()  # noqa: F821
+c.LabServerApp.app_settings_dir = os.path.expanduser("~/.jupyter/lab/settings")  # for overrides.json
+{{- if eq .machine "mini" }}
+
+# Only reachable through `tailscale serve --bg 8888`
+import json
+import subprocess
+
+c.ServerApp.ip = "127.0.0.1"
+c.ServerApp.port = 8888
+c.ServerApp.port_retries = 0
+c.ServerApp.allow_remote_access = False
+c.ServerApp.trust_xheaders = True
+c.ServerApp.root_dir = os.path.expanduser("~/Developer")
+c.ServerApp.open_browser = False
+try:  # accept requests for the mini's tailnet name
+    status = subprocess.run(["tailscale", "status", "--json"], capture_output=True, check=True, timeout=5)
+    c.ServerApp.local_hostnames = ["localhost", json.loads(status.stdout)["Self"]["DNSName"].rstrip(".")]
+except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+    pass  # Tailscale isn't running, so only local access works
+{{- end }}

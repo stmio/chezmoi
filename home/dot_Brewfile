@@ -90,6 +90,7 @@ cask "tailscale-app"
 cask "zotero"
 
 uv "google-colab-cli"
+uv "jupyter-core", with: ["notebook", "jupyterlab-widgets"]
 uv "vastai"
 
 # App Store

@@ -30,6 +30,8 @@ from the `Homelab` vault instead.
    up when power is connected* to *After power failure*.
 5. In the Claude app's settings, turn on *Let your phone and claude.ai start sessions here*
    (pin `~/Developer`) and *Run on startup*.
+6. For Jupyter, run `tailscale serve --bg 8888` and `jupyter server password` (it's in
+   1Password), then start it with `tmux new -d -s jupyter jupyter lab`, also after restarts.
 
 ## Day to day
 

@@ -1,0 +1,11 @@
+{
+  "@jupyterlab/apputils-extension:notification": {
+    "fetchNews": "false"
+  },
+  "@jupyterlab/apputils-extension:themes": {
+    "theme": "JupyterLab Dark"
+  },
+  "@jupyterlab/terminal-extension:plugin": {
+    "fontFamily": "'Berkeley Mono Nerd Font', monospace"
+  }
+}

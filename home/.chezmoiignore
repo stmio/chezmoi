@@ -5,6 +5,9 @@
 .ssh/authorized_keys
 {{- end }}
 
+# Jupyter's hashed password, from `jupyter server password`
+.jupyter/jupyter_server_config.json
+
 {{ if not (lookPath "op") -}}
 # Read from 1Password, whose CLI the first apply installs
 Library/Fonts/BerkeleyMono*
