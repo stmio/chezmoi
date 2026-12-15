@@ -39,6 +39,10 @@
 {{-     end -}}
 {{-   end -}}
 {{- end -}}
+{{- /* Ask before vast.ai commands that spend credit or lose an instance */ -}}
+{{- range list "create" "launch" "start" "destroy" -}}
+{{-   $ask = concat $ask (list (printf "Bash(vastai %s *)" .) (printf "Bash(vastai * %s *)" .)) -}}
+{{- end -}}
 {{- if eq .machine "mini" -}}
 {{-   $ask = concat (list "Bash(git push:*)" "Bash(git * push*)" "Bash(jj git push:*)" "Bash(jj * git push*)") $ask -}}
 {{- end -}}
